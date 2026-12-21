@@ -1,0 +1,20 @@
+// Nhận diện đầu ngón cái và ngón trỏ
+const thumb = landmarks[4];
+const index = landmarks[8];
+
+// Tính khoảng cách giữa hai đầu ngón tay
+const distance = Math.hypot(
+    thumb.x - index.x,
+    thumb.y - index.y
+);
+
+// Chuyển tọa độ camera sang màn hình
+const x = (1 - index.x) * window.innerWidth;
+const y = index.y * window.innerHeight;
+
+// Nhận diện cử chỉ cầm đồ vật
+if (distance < 0.04) {
+    // Chụm tay: cầm đồ vật
+} else {
+    // Mở tay: thả đồ vật
+}
